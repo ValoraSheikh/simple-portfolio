@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title={`About — ${site.name}`}
+  description={`A short introduction to ${site.name} and this site.`}
+>
+  <div class="container about">
+    <h1>About</h1>
+    <div class="prose">
+      <p class="lead">
+        This page is a placeholder. Replace it with the longer version of your story: where you have
+        been, what you are working on now, and what you want to be doing next.
+      </p>
+
+      <p>
+        A good about page is specific. Instead of <em>“I am passionate about technology,”</em> write
+        the thing you actually did last month. The concrete detail is what people remember, and it
+        gives them something to ask you about.
+      </p>
+
+      <h2>Now</h2>
+      <p>
+        A short list works well here. What are you building, reading, or learning at the moment?
+        Keep it current — a stale “now” page is worse than no page at all.
+      </p>
+      <ul>
+        <li>Building a small, useful thing in public.</li>
+        <li>Reading more books and fewer timelines.</li>
+        <li>Writing one honest page at a time.</li>
+      </ul>
+
+      <h2>Elsewhere</h2>
+      <p>
+        Find me on <a href={site.xUrl}>X</a> or <a href={site.githubUrl}>GitHub</a>. If you want to
+        talk shop, the inbox is open.
+      </p>
+
+      <hr />
+
+      <h2>Colophon</h2>
+      <p>
+        This site is built with Astro and plain CSS, set in IBM Plex Mono, and generated as static
+        HTML. The masthead is the supplied cover, cropped to 4:1, dithered to a 20-colour
+        palette, and upscaled with hard pixels.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,48 @@
+---
+import { formatDate, isoDate } from '../lib/format';
+
+interface Item {
+  id: string;
+  data: {
+    title: string;
+    date: Date;
+    description?: string;
+    summary?: string;
+    tags?: string[];
+  };
+}
+
+interface Props {
+  items: Item[];
+  base: string;
+  showDescriptions?: boolean;
+  showTags?: boolean;
+}
+
+const { items, base, showDescriptions = false, showTags = false } = Astro.props;
+---
+
+<ul class="post-list">
+  {
+    items.map((item) => (
+      <li class="post-item">
+        <h3 class="post-title">
+          <a href={`${base}/${item.id}`}>{item.data.title}</a>
+        </h3>
+        <p class="post-meta">
+          <time datetime={isoDate(item.data.date)}>{formatDate(item.data.date)}</time>
+          {showTags && item.data.tags && item.data.tags.length > 0 && (
+            <span class="dot" aria-hidden="true">·</span>
+          )}
+          {showTags &&
+            item.data.tags?.map((tag) => (
+              <span class="tag">#{tag}</span>
+            ))}
+        </p>
+        {showDescriptions && (item.data.description || item.data.summary) && (
+          <p class="post-desc">{item.data.description ?? item.data.summary}</p>
+        )}
+      </li>
+    ))
+  }
+</ul>

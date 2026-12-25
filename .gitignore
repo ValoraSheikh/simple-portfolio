@@ -1,0 +1,25 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# local tooling / scratch
+.ab/
+.art/
+.npm-cache/
+.research/
+.shots/
+.tmp/
+.tools/
+art-test*.png
+x.png
+
+# env
+.env
+.env.*
+!.env.example
+
+# os
+.DS_Store

@@ -1,0 +1,47 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data/site';
+import { formatDate, isoDate } from '../../lib/format';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const title = `${post.data.title} — ${site.name}`;
+---
+
+<BaseLayout title={title} description={post.data.description} type="article">
+  <div class="container article">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/blog">Blog</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span class="current">{post.data.title}</span>
+    </nav>
+
+    <article>
+      <header class="post-header">
+        <h1>{post.data.title}</h1>
+        <p class="post-meta">
+          <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+          {post.data.tags.length > 0 && <span class="dot" aria-hidden="true">·</span>}
+          {post.data.tags.map((tag) => <span class="tag">#{tag}</span>)}
+        </p>
+      </header>
+
+      <div class="prose">
+        <Content />
+      </div>
+    </article>
+
+    <p class="back-link"><a href="/blog">← All posts</a></p>
+  </div>
+</BaseLayout>

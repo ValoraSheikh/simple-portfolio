@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectList from '../../components/ProjectList.astro';
+import { site } from '../../data/site';
+---
+<BaseLayout title={`Projects — ${site.name}`} description="Web applications and technical breakdowns by Aman.">
+  <div class="container">
+    <header class="page-head">
+      <h1>Projects</h1>
+    </header>
+    <ProjectList />
+  </div>
+</BaseLayout>

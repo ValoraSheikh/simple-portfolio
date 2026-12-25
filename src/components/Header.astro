@@ -1,0 +1,40 @@
+---
+import { nav, site } from '../data/site';
+import Divider from './Divider.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
+---
+
+<header class="site-header">
+  <div class="container">
+    <a href="/" class="masthead" aria-label={`${site.name} — home`}>
+      <img
+        class="masthead-img"
+        src="/images/batman-pixel.png"
+        width="200"
+        height="50"
+        alt="Batman #702 cover, pixelated"
+        loading="eager"
+      />
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <ThemeToggle />
+    </nav>
+
+    <Divider />
+  </div>
+</header>

@@ -1,0 +1,55 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Divider from '../components/Divider.astro';
+import PostList from '../components/PostList.astro';
+import ProjectList from '../components/ProjectList.astro';
+import { site } from '../data/site';
+import { byDateDesc } from '../lib/format';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort(byDateDesc)
+  .slice(0, 4);
+
+const introHtml = [
+  ...site.intro,
+  `Wanna exchange ideas? <a href="${site.xUrl}">DM me ${site.handle} on X</a>`,
+].join('<br><br>');
+
+const whoHtml = [
+  ...site.who.paragraphs,
+  `<a href="${site.who.linkHref}">${site.who.linkLabel}</a>`,
+].join('<br><br>');
+---
+
+<BaseLayout>
+  <div class="container home">
+    <section class="intro">
+      <h1>Yo, I'm {site.name}!</h1>
+      <p set:html={introHtml}></p>
+    </section>
+
+    <section class="intro intro-right">
+      <h2>{site.who.title}</h2>
+      <p set:html={whoHtml}></p>
+    </section>
+
+    <Divider />
+
+    <section class="section" id="recent-posts">
+      <h2>Recent posts</h2>
+      <PostList items={posts} base="/blog" />
+      <p class="see-all"><a href="/blog">See all posts</a></p>
+    </section>
+
+    <Divider />
+
+    <section class="section" id="projects">
+      <h2>Projects</h2>
+      <ProjectList limit={4} />
+      <p class="see-all"><a href="/projects">See all projects</a></p>
+    </section>
+
+    <Divider />
+  </div>
+</BaseLayout>

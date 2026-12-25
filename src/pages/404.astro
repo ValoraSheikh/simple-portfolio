@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout title={`404 — ${site.name}`} description="Page not found." noindex>
+  <div class="container notfound">
+    <p class="code">404</p>
+    <p>This page does not exist. Or it moved, and I forgot to leave a forwarding address.</p>
+    <p><a href="/">← Back home</a></p>
+  </div>
+</BaseLayout>

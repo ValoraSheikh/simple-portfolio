@@ -1,0 +1,44 @@
+<button
+  type="button"
+  class="theme-toggle"
+  data-theme-toggle
+  aria-label="Switch to light mode"
+  title="Switch to light mode"
+>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+    <circle cx="12" cy="12" r="9"></circle>
+    <path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" stroke="none"></path>
+  </svg>
+</button>
+
+<script>
+  const root = document.documentElement;
+  const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+
+  if (toggle) {
+    const dark = 'gotham';
+    const light = 'gotham-light';
+    const current = () => (root.getAttribute('data-theme') === light ? light : dark);
+
+    const sync = () => {
+      const isDark = current() === dark;
+      const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+      toggle.setAttribute('aria-label', label);
+      toggle.setAttribute('title', label);
+    };
+
+    toggle.addEventListener('click', () => {
+      const next = current() === dark ? light : dark;
+      root.setAttribute('data-theme', next);
+      root.style.colorScheme = next === light ? 'light' : 'dark';
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        /* private mode */
+      }
+      sync();
+    });
+
+    sync();
+  }
+</script>

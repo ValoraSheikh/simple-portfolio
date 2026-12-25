@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+
+interface Props {
+  limit?: number;
+}
+
+const { limit } = Astro.props;
+const projects = (await getCollection('projects', ({ data }) => !data.draft))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, limit);
+const Heading = limit ? 'h3' : 'h2';
+---
+
+<ul class="post-list">
+  {projects.map(({ id, data }) => (
+    <li class="post-item">
+      <Heading class="post-title">
+        <a href={`/projects/${id}`}>{data.title}</a>
+      </Heading>
+      <p class="post-desc">{data.description}</p>
+    </li>
+  ))}
+</ul>
